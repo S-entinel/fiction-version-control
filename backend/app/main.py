@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.database import engine, Base
 from app import models
+from app.routes import manuscripts, snapshots
 
 app = FastAPI(title="Fiction Version Control")
 
@@ -14,6 +15,9 @@ app.add_middleware(
 )
 
 Base.metadata.create_all(bind=engine)
+
+app.include_router(manuscripts.router)
+app.include_router(snapshots.router)
 
 @app.get("/")
 def root():

@@ -17,5 +17,7 @@ class Snapshot(Base):
     id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
     manuscript_id = Column(String, nullable=False)
     message = Column(String, nullable=False)
-    commit_hash = Column(String)  # change this when you add Git
+    content = Column(Text, nullable=False)
+    commit_hash = Column(String) # change this when you add Git
     created_at = Column(DateTime, default=datetime.datetime.utcnow)
+
